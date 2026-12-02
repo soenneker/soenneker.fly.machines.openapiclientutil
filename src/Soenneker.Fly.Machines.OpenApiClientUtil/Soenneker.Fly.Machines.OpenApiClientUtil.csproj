@@ -44,7 +44,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Fly.Machines.OpenApiClient" Version="11.0.114" />
+        <PackageReference Include="Soenneker.Fly.Machines.OpenApiClient" Version="11.0.115" />
         <PackageReference Include="Soenneker.Fly.Machines.HttpClients" Version="11.0.190" />
     </ItemGroup>
 </Project>
