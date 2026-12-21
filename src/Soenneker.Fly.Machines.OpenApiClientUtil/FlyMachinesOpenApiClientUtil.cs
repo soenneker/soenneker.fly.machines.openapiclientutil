@@ -15,6 +15,7 @@ namespace Soenneker.Fly.Machines.OpenApiClientUtil;
 /// <inheritdoc cref="IFlyMachinesOpenApiClientUtil" />
 public sealed class FlyMachinesOpenApiClientUtil : IFlyMachinesOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<FlyMachinesOpenApiClient> _client;
 
     public FlyMachinesOpenApiClientUtil(IFlyMachinesOpenApiHttpClient httpClientUtil)
@@ -24,7 +25,7 @@ public sealed class FlyMachinesOpenApiClientUtil : IFlyMachinesOpenApiClientUtil
             var clientProvider = (IFlyMachinesOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new FlyMachinesOpenApiClient(requestAdapter);
         });
